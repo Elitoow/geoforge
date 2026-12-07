@@ -1,6 +1,6 @@
-# GeoForge v0.1.0-experimental — Release notes draft
+# GeoForge v0.1.0-experimental — Release notes
 
-GeoForge is a browser-based terrain generation, elevation processing and geospatial inspection toolkit for game development. It is an experimental candidate prepared for local, client-side use.
+GeoForge is a browser-based terrain generation, elevation processing and geospatial inspection toolkit for game development. This experimental release candidate runs locally in the browser.
 
 ## Included
 
@@ -21,4 +21,4 @@ GeoForge is a browser-based terrain generation, elevation processing and geospat
 - No automatic mesh simplification, LOD generation, or validated Unity/Unreal/Blender integration is claimed.
 - Browser/device support and performance beyond tested Chromium environments are not certified.
 
-This is a draft for the private release candidate. GeoForge-owned code remains unlicensed for public redistribution until the owner authorizes a license and it is included in the release tree.
+GeoForge-owned code is licensed under MIT; see `LICENSE`. Publication and deployment remain pending separate owner approval.

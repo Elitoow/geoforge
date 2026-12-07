@@ -1,8 +1,8 @@
-# GeoForge 03-F.03
+# GeoForge
 
-**Private experimental candidate — offline terrain generation, elevation processing and geospatial inspection.** GeoForge processes local JSON, grayscale PNG and a supported single-band GeoTIFF subset in the browser. Demonstrations and fixtures are synthetic. Imported files are not uploaded.
+**Experimental offline terrain generation, elevation processing and geospatial inspection.** GeoForge processes local JSON, grayscale PNG and a supported single-band GeoTIFF subset in the browser. Demonstrations and fixtures are synthetic. Imported files are not uploaded.
 
-The project is not published, and no public license has been applied to GeoForge-owned code. Third-party notices remain in the distribution.
+GeoForge-owned code is licensed under the MIT License in `LICENSE`. Third-party licenses and notices remain applicable and are included in the distribution.
 
 ## Run locally
 
@@ -35,15 +35,15 @@ Reprojection, local translation, horizontal datum transformation, vertical datum
 
 The parser accepts files up to 32 MiB and at most 1,024 × 1,024 samples. GeoTIFF accepts one band, top-left orientation, supported sample depths and unrotated affine grids. Resampling interpolates existing samples; it does not acquire real topographic detail. Tiles share one edge sample so positions and elevations match; independently computed lighting normals are not guaranteed continuous. Processing remains on the browser main thread; the approximate CPU working-array estimate excludes decoder, browser and GPU overhead.
 
-See [architecture](docs/architecture.md), [supported formats](docs/formats-supported.md), [release notes](docs/release-notes-v0.1.0-experimental.md), and [third-party notices](THIRD_PARTY_NOTICES.md). This pre-publication candidate does not yet include a project `LICENSE`; the owner has not authorized public licensing.
+See [architecture](docs/architecture.md), [supported formats](docs/formats-supported.md), [release notes](docs/release-notes-v0.1.0-experimental.md), and [third-party notices](THIRD_PARTY_NOTICES.md). The MIT license applies to GeoForge-owned code only; it does not replace or change third-party license terms.
 
 ---
 
-# GeoForge 03-F.03 (Português)
+# GeoForge (Português)
 
-**Candidata experimental privada — geração de terrenos, processamento de elevação e inspeção geoespacial offline.** GeoForge processa localmente JSON, PNG grayscale e o subconjunto documentado de GeoTIFF em banda única. Demonstrações e fixtures são sintéticas. Arquivos importados não são enviados a serviços externos.
+**Ferramenta experimental offline para geração de terrenos, processamento de elevação e inspeção geoespacial.** GeoForge processa localmente JSON, PNG grayscale e o subconjunto documentado de GeoTIFF em banda única. Demonstrações e fixtures são sintéticas. Arquivos importados não são enviados a serviços externos.
 
-O projeto não está publicado e o código próprio ainda não recebeu licença pública. Os avisos de terceiros são preservados na distribuição.
+O código próprio do GeoForge está licenciado sob MIT; consulte `LICENSE`. As licenças e os avisos de terceiros permanecem aplicáveis e acompanham a distribuição.
 
 ## Executar localmente
 
@@ -76,4 +76,4 @@ Reprojeção, translação local, transformação de datum horizontal, conversã
 
 Limites: 32 MiB por entrada e 1.024 × 1.024 amostras. GeoTIFF deve ter uma banda, orientação superior esquerda, profundidade suportada e affine sem rotação. Reamostragem interpola os dados existentes; não cria detalhe topográfico medido. Tiles repetem uma linha de amostras para coincidir posições e elevações nas bordas; continuidade das normais de iluminação entre malhas independentes não é garantida. O processamento permanece na thread principal; a estimativa aproximada de arrays CPU exclui decoder, navegador e GPU.
 
-Consulte [arquitetura](docs/architecture.md), [formatos suportados](docs/formats-supported.md), [notas da versão](docs/release-notes-v0.1.0-experimental.md) e [avisos de terceiros](THIRD_PARTY_NOTICES.md). Esta candidata pré-publicação não inclui `LICENSE` do projeto: o proprietário ainda não autorizou o licenciamento público.
+Consulte [arquitetura](docs/architecture.md), [formatos suportados](docs/formats-supported.md), [notas da versão](docs/release-notes-v0.1.0-experimental.md) e [avisos de terceiros](THIRD_PARTY_NOTICES.md). A licença MIT aplica-se somente ao código próprio do GeoForge e não altera os termos das dependências de terceiros.

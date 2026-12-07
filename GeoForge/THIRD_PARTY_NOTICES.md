@@ -23,6 +23,6 @@ The browser distribution includes these runtime packages and their transitive ru
 
 `lerc@3.0.0` and `parse-headers@2.0.6` do not include separate license text files in their package tarballs. The distribution records the declared SPDX identifier, upstream attribution/link, and a license text from another installed dependency under the same SPDX license for `lerc`. No third-party license is replaced or relicensed by GeoForge.
 
-The lockfile contains 118 pinned package instances across runtime and development toolchains. The release candidate excludes `node_modules`; development-only packages are not bundled into the browser runtime. The local license audit output is a private gate record, not included in this public-candidate file set.
+The lockfile contains 118 pinned package instances across runtime and development toolchains. The release candidate excludes `node_modules`; development-only packages are not bundled into the browser runtime. `node_modules` is excluded; development-only packages are not included in the browser runtime.
 
-GeoForge-owned code has no public license until the owner separately authorizes one. This notice does not grant rights to project code.
+GeoForge-owned code is licensed under the MIT License in `LICENSE`. This grant applies only to GeoForge-owned code and does not alter any third-party license or notice.
