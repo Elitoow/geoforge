@@ -1,0 +1,61 @@
+name: GeoForge validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geoforge-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start loopback test server
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 5173 >/tmp/geoforge-vite.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:5173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/geoforge-vite.log
+          exit 1
+      - run: npm test
+      - name: Build GitHub Pages subpath
+        env:
+          GEOFORGE_BASE: /geoforge/
+        run: npm run build
+      - name: Validate static output and third-party notices
+        run: |
+          test -s dist/index.html
+          test -s dist/THIRD_PARTY_NOTICES.md
+          find dist/THIRD_PARTY_LICENSES -type f -print -quit | grep -q .
+      - name: Serve built subpath for Chromium validation
+        run: |
+          npm run preview:subpath >/tmp/geoforge-static.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:4281/geoforge/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/geoforge-static.log
+          exit 1
+      - name: Test production subpath in Chromium
+        env:
+          GEOFORGE_URL: http://127.0.0.1:4281/geoforge/
+        run: npm run test:browser

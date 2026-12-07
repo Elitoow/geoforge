@@ -1,0 +1,5 @@
+Package: lerc 3.0.0
+SPDX: Apache-2.0
+Copyright attribution declared by upstream package metadata: Esri and contributors.
+Upstream: https://github.com/Esri/lerc
+The package tarball does not include a separate license file. The Apache-2.0 license text is included here from another installed Apache-2.0 dependency.

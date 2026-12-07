@@ -1,0 +1,31 @@
+{
+  "name": "geoforge",
+  "version": "0.1.0-experimental",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test tests/**/*.test.ts",
+    "test:browser": "tsx --test tests/browser/*.test.ts",
+    "build": "tsc --noEmit && vite build && node scripts/audit-licenses.mjs && node scripts/copy-runtime-notices.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "preview:subpath": "node scripts/serve-static-subpath.mjs",
+    "benchmark": "tsx scripts/benchmark.mts"
+  },
+  "dependencies": {
+    "fast-png": "8.0.0",
+    "fflate": "0.8.3",
+    "geotiff": "3.0.5",
+    "proj4": "2.23.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.0.0",
+    "@types/three": "0.187.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.65.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
