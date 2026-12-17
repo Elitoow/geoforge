@@ -66,6 +66,14 @@ See [`GeoForge/README.md`](GeoForge/README.md) and [`GeoForge/docs/`](GeoForge/d
 
 ---
 
+## Project History
+
+- **Public release:** repository created 2026-12-07.
+- **Lineage:** An earlier private predecessor (PAVI Geo) exists; continuity and original dates are not verified.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
+- **Limits:** Experimental; limitations and negative results are kept in the docs.
+
 ## Em Português
 
 **GeoForge** é uma bancada experimental offline (100% no navegador, sem envio de arquivos para servidores) para geração de terrenos, processamento de elevação e inspeção geoespacial voltada ao desenvolvimento de jogos e QA de dados.
